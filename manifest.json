@@ -1,0 +1,40 @@
+{
+    "name": "SGS Sınavı",
+    "id": "/sgs/",
+    "scope": "/sgs/",
+    "short_name": "SGS Sınavı",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0E1322",
+    "theme_color": "#0E1322",
+    "description": "SGS Sınavı: konu anlatımı, hızlı tekrar, soru bankası, deneme sınavları",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "lang": "tr"
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/sgs/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="SGS Sınavı: konu anlatımı, hızlı tekrar, soru bankası, deneme sınavları.">
+  <!-- İçerik koruması: site arama motorlarına ve arşivlere kapalıdır; dışarıya adres (referrer) sızdırmaz. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SGS Sınavı">
+  <!-- Ana ekran simgesi: adresler mutlak (/sgs/...), çünkü iOS bazı sürümlerde <base> etiketini simge için dikkate almaz. -->
+  <link rel="apple-touch-icon" href="/sgs/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/sgs/icons/apple-touch-icon-120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/sgs/icons/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/sgs/icons/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/sgs/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#0E1322">
+  <style>html, body { background: #0E1322; }</style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>SGS Sınavı</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script>
+    // Çevrimdışı çalışma: sw.js (önce ağ, ağ yoksa önbellek).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('service worker kaydedilemedi', e); });
+      });
+    }
+  </script>
+  <!-- iPhone/iPad Safari'de ana ekrana eklenmemişse kurulum yönergesi (etkinleştirme ana ekrandaki uygulamada yapılmalı). -->
+  <div id="ios-kur" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;background:#fff;color:#1f1d2b;border-radius:18px;padding:14px 16px 14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.45 -apple-system,system-ui,sans-serif">
+    <button onclick="document.getElementById('ios-kur').style.display='none'" aria-label="Kapat" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;color:#777">×</button>
+    <b>iPhone'a kurun</b><br>
+    Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokunun → <b>Ana Ekrana Ekle</b> → <b>Ekle</b>.
+    Sonra uygulamayı <b>ana ekrandaki SGS Sınavı simgesinden</b> açıp etkinleştirin; Safari'de yapılan etkinleştirme ana ekrandaki uygulamaya geçmez.
+  </div>
+  <script>
+    (function () {
+      var ua = navigator.userAgent;
+      var ios = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') >= 0 && navigator.maxTouchPoints > 1);
+      var kurulu = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      if (ios && !kurulu) document.getElementById('ios-kur').style.display = 'block';
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
