@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -72,6 +72,13 @@
         navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('service worker kaydedilemedi', e); });
       });
     }
+    // Kalıcı depolama istenir: tarayıcı yer açarken (ya da Safari 7 gün kullanılmayınca) cihaz kodu,
+    // etkinleştirme ve ilerleme kendiliğinden silinmesin. Tarayıcı izin vermezse uygulama yine çalışır.
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persisted().then(function (kalici) {
+        if (!kalici) return navigator.storage.persist();
+      }).catch(function () {});
+    }
   </script>
   <!-- iPhone/iPad Safari'de ana ekrana eklenmemişse kurulum yönergesi (etkinleştirme ana ekrandaki uygulamada yapılmalı). -->
   <div id="ios-kur" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;background:#fff;color:#1f1d2b;border-radius:18px;padding:14px 16px 14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.45 -apple-system,system-ui,sans-serif">
@@ -79,6 +86,7 @@
     <b>iPhone'a kurun</b><br>
     Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokunun → <b>Ana Ekrana Ekle</b> → <b>Ekle</b>.
     Sonra uygulamayı <b>ana ekrandaki SGS Sınavı simgesinden</b> açıp etkinleştirin; Safari'de yapılan etkinleştirme ana ekrandaki uygulamaya geçmez.
+    <br><small>Safari sekmesinde kullanılırsa, 7 gün açılmadığında etkinleştirme ve ilerleme tarayıcı tarafından silinebilir.</small>
   </div>
   <script>
     (function () {
