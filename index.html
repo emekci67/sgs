@@ -66,7 +66,7 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    // Çevrimdışı çalışma: sw.js (önce ağ, ağ yoksa önbellek).
+    // Çevrimdışı çalışma: sw.js (kabuk önce ağdan, içerik özet doğrulamalı önbellekten).
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('service worker kaydedilemedi', e); });
@@ -84,18 +84,48 @@
   <div id="ios-kur" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;background:#fff;color:#1f1d2b;border-radius:18px;padding:14px 16px 14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.45 -apple-system,system-ui,sans-serif">
     <button onclick="document.getElementById('ios-kur').style.display='none'" aria-label="Kapat" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;color:#777">×</button>
     <b>iPhone'a kurun</b><br>
-    Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokunun → <b>Ana Ekrana Ekle</b> → <b>Ekle</b>.
-    Sonra uygulamayı <b>ana ekrandaki SGS Sınavı simgesinden</b> açıp etkinleştirin; Safari'de yapılan etkinleştirme ana ekrandaki uygulamaya geçmez.
-    <br><small>Safari sekmesinde kullanılırsa, 7 gün açılmadığında etkinleştirme ve ilerleme tarayıcı tarafından silinebilir.</small>
+    <span id="ios-kur-safari">Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokunun → <b>Ana Ekrana Ekle</b> → <b>Ekle</b>.</span>
+    <span id="ios-kur-tarayici" style="display:none"><b>Paylaş</b> menüsünden <b>Ana Ekrana Ekle</b>'yi seçin. Menüde yoksa bu adresi <b>Safari</b>'de açıp oradan ekleyin.</span>
+    <span id="ios-kur-uygulama" style="display:none">Bu sayfa bir uygulamanın içinde açıldı; buradan ana ekrana eklenemez. Menüden (<b>⋯</b> ya da pusula simgesi) <b>Safari'de Aç</b>'ı seçin, sonra Paylaş → <b>Ana Ekrana Ekle</b>.</span>
+    Sonra uygulamayı <b>ana ekrandaki SGS Sınavı simgesinden</b> açıp etkinleştirin; tarayıcı sekmesinde yapılan etkinleştirme ana ekrandaki uygulamaya geçmez.
+    <br><small>Sekmede kullanılırsa, 7 gün açılmadığında etkinleştirme ve ilerleme tarayıcı tarafından silinebilir.</small>
   </div>
   <script>
     (function () {
       var ua = navigator.userAgent;
       var ios = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') >= 0 && navigator.maxTouchPoints > 1);
       var kurulu = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-      if (ios && !kurulu) document.getElementById('ios-kur').style.display = 'block';
+      if (!ios || kurulu) return;
+      // Uygulamanın etkinleştirme ekranı da bu değeri okur (lib/ios_sekme.dart) ve sekmede kod isterken uyarır.
+      // Başka iOS tarayıcıları (Chrome, Firefox, Edge, Opera) kendi imlerini taşır; uygulama içi tarayıcıların
+      // (WKWebView: WhatsApp, Instagram, Facebook…) kimliğinde "Safari/" yoktur.
+      var tur = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\//.test(ua) ? 'tarayici'
+        : (!/Safari\//.test(ua) || /FBAN|FBAV|Instagram|Line\/|WhatsApp|GSA\//.test(ua)) ? 'uygulama' : 'safari';
+      window.sgsIosSekme = tur;
+      if (tur !== 'safari') {
+        document.getElementById('ios-kur-safari').style.display = 'none';
+        document.getElementById('ios-kur-' + tur).style.display = 'inline';
+      }
+      document.getElementById('ios-kur').style.display = 'block';
     })();
   </script>
+  <!-- Açılış göstergesi: ilk kare çizilene kadar (içerik indirilip çözülürken) boş koyu ekran yerine. -->
+  <div id="sgs-yukleniyor" role="status" aria-live="polite" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c9cfe0;font:16px/1.4 -apple-system,system-ui,sans-serif;z-index:1">
+    <div style="width:34px;height:34px;border:3px solid #3a4260;border-top-color:#c9cfe0;border-radius:50%;animation:sgs-don 0.9s linear infinite"></div>
+    <div>SGS Sınavı yükleniyor…</div>
+  </div>
+  <style>@keyframes sgs-don { to { transform: rotate(360deg); } }</style>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var y = document.getElementById('sgs-yukleniyor');
+      if (y) y.remove();
+    });
+  </script>
+  <!-- Çevrimdışı indirme (Ayarlar > Çevrimdışı kullanım): önbellek kuralları sw.js ile ortaktır. -->
+  <script src="onbellek_ortak.js" defer></script>
+  <script src="cevrimdisi.js" defer></script>
+  <!-- Yedek dosyası kaydetme/açma (Ayarlar > Yedekleme). -->
+  <script src="dosya.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
