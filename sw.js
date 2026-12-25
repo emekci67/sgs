@@ -10,7 +10,7 @@
 // Önbelleğe giren içerik dosyaları şifrelidir; çözme anahtarı sitede bulunmaz (etkinleştirme kodundan gelir).
 //
 // SURUM pubspec.yaml'daki sürümle aynı tutulur (test/iyilestirme_test.dart denetler).
-const SURUM = '1.0.3+4';
+const SURUM = '1.0.4+5';
 const KABUK_ONBELLEK = 'sgs-kabuk-' + SURUM;
 
 importScripts('onbellek_ortak.js');

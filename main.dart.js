@@ -36107,7 +36107,7 @@ if(m===$.Z)A.Y(A.ck(p))
 l=m.a.h(0,n)
 if(r.b(l)){m=J.eW(l,new A.anQ(),h)
 m=A.P(m,m.$ti.i("au.E"))
-f.n(0,n,A.aE(["l",m],h,o))}else if(l!=null)f.n(0,n,l)}k=B.bW.cY(B.bK.vm(A.aE(["surum",1,"tarih",new A.b6(Date.now(),0,!1).aJl(),"uygulama","1.0.3+4","adet",f.a,"ozet",A.b6v(f),"kayitlar",f],h,g),i))
+f.n(0,n,A.aE(["l",m],h,o))}else if(l!=null)f.n(0,n,l)}k=B.bW.cY(B.bK.vm(A.aE(["surum",1,"tarih",new A.b6(Date.now(),0,!1).aJl(),"uygulama","1.0.4+5","adet",f.a,"ozet",A.b6v(f),"kayitlar",f],h,g),i))
 h=k.length
 j=A.atn(B.dj,h<32768?h+64:i)
 B.Rz.aCL(A.aog(k,B.dj,i,i),j,i,!1,i)
@@ -118678,7 +118678,7 @@ a2.push(new A.c8(A.b_(k,B.t,B.l,B.n,0,b),b,b,B.aZ,new A.aFm(a8),24,b))
 a2.push(B.ao)
 a2.push(new A.c8(B.afh,b,b,B.aZ,new A.aFn(a8),24,b))
 a2.push(B.ao)
-o=A.b([A.J("Hakk\u0131nda",b,b,b,b,b,a3,b,b),B.bI,A.J("Bu uygulama T\xdcRMOB, TESMER veya Ankara \xdcniversitesi (ANKUZEF-ASYM) ile ba\u011flant\u0131l\u0131 de\u011fildir; resm\xee bir kurum uygulamas\u0131 de\u011fildir.\n\nSMMM Staja Giri\u015f S\u0131nav\u0131na (SGS) haz\u0131rl\u0131k i\xe7indir. S\u0131nav yap\u0131s\u0131, soru da\u011f\u0131l\u0131m\u0131 ve takvim TESMER ve T\xdcRMOB'un yay\u0131mlad\u0131\u011f\u0131 resm\xee belgelere dayan\u0131r. Tam denemelerdeki \xe7\u0131km\u0131\u015f sorular TESMER'in yay\u0131mlad\u0131\u011f\u0131 soru kitap\xe7\u0131klar\u0131ndan kaynak g\xf6sterilerek al\u0131nm\u0131\u015ft\u0131r; kaynak kitaptan al\u0131nan sorularda kaynak, sorunun alt\u0131nda belirtilir. Konu anlat\u0131mlar\u0131 ve di\u011fer sorular \xf6zg\xfcn yaz\u0131lm\u0131\u015ft\u0131r. Resm\xee metin ile uygulama i\xe7eri\u011fi aras\u0131nda fark olmas\u0131 h\xe2linde resm\xee metin esas al\u0131n\u0131r.\n\nUygulama s\xfcr\xfcm\xfc: 1.0.3+4 \xb7 \u0130\xe7erik s\xfcr\xfcm\xfc: "+$.b_E.a5()+'\n\nKi\u015fisel verilerin korunmas\u0131: Uygulama hesap a\xe7maz ve sunucuya veri g\xf6ndermez; ilerlemeniz yaln\u0131zca bu cihazda tutulur. Etkinle\u015ftirme kodu isterken WhatsApp ile uygulama sahibine (veri sorumlusu) cihaz kodunuz ve WhatsApp telefon numaran\u0131z iletilir. Cihaz kodu, cihaz\u0131n donan\u0131m kimli\u011finden ve rastgele bir de\u011ferden tek y\xf6nl\xfc olarak t\xfcretilir; donan\u0131m kimli\u011finin kendisi g\xf6nderilmez. Bu bilgiler yaln\u0131zca size \xf6zel etkinle\u015ftirme kodunu \xfcretmek ve gerekirse destek vermek amac\u0131yla kullan\u0131l\u0131r, \xfc\xe7\xfcnc\xfc ki\u015filerle payla\u015f\u0131lmaz ve bu ama\xe7 i\xe7in gerekli s\xfcreden uzun saklanmaz. Bilgi alma, d\xfczeltme ve silme talepleriniz i\xe7in ayn\u0131 WhatsApp hatt\u0131ndan uygulama sahibine ba\u015fvurabilirsiniz. Cihazdaki verilerinizi Ayarlar > "T\xfcm verilerimi sil" ile silebilirsiniz.\n\nEkran g\xf6r\xfcnt\xfcs\xfc: i\xe7erik korumal\u0131 oldu\u011fu i\xe7in Android ve Windows s\xfcr\xfcmlerinde ekran g\xf6r\xfcnt\xfcs\xfc ve ekran kayd\u0131 engellenir.\n\n3B simgeler: Microsoft Fluent Emoji (MIT lisans\u0131). Yaz\u0131 tipi: Nunito (SIL Open Font License 1.1). Sesli okuma cihaz\u0131n kendi sesini kullan\u0131r.',b,b,b,b,b,b,b,b),B.ax,A.aBo(B.Yd,B.ao8,new A.aFo(a8),b)],o)
+o=A.b([A.J("Hakk\u0131nda",b,b,b,b,b,a3,b,b),B.bI,A.J("Bu uygulama T\xdcRMOB, TESMER veya Ankara \xdcniversitesi (ANKUZEF-ASYM) ile ba\u011flant\u0131l\u0131 de\u011fildir; resm\xee bir kurum uygulamas\u0131 de\u011fildir.\n\nSMMM Staja Giri\u015f S\u0131nav\u0131na (SGS) haz\u0131rl\u0131k i\xe7indir. S\u0131nav yap\u0131s\u0131, soru da\u011f\u0131l\u0131m\u0131 ve takvim TESMER ve T\xdcRMOB'un yay\u0131mlad\u0131\u011f\u0131 resm\xee belgelere dayan\u0131r. Tam denemelerdeki \xe7\u0131km\u0131\u015f sorular TESMER'in yay\u0131mlad\u0131\u011f\u0131 soru kitap\xe7\u0131klar\u0131ndan kaynak g\xf6sterilerek al\u0131nm\u0131\u015ft\u0131r; kaynak kitaptan al\u0131nan sorularda kaynak, sorunun alt\u0131nda belirtilir. Konu anlat\u0131mlar\u0131 ve di\u011fer sorular \xf6zg\xfcn yaz\u0131lm\u0131\u015ft\u0131r. Resm\xee metin ile uygulama i\xe7eri\u011fi aras\u0131nda fark olmas\u0131 h\xe2linde resm\xee metin esas al\u0131n\u0131r.\n\nUygulama s\xfcr\xfcm\xfc: 1.0.4+5 \xb7 \u0130\xe7erik s\xfcr\xfcm\xfc: "+$.b_E.a5()+'\n\nKi\u015fisel verilerin korunmas\u0131: Uygulama hesap a\xe7maz ve sunucuya veri g\xf6ndermez; ilerlemeniz yaln\u0131zca bu cihazda tutulur. Etkinle\u015ftirme kodu isterken WhatsApp ile uygulama sahibine (veri sorumlusu) cihaz kodunuz ve WhatsApp telefon numaran\u0131z iletilir. Cihaz kodu, cihaz\u0131n donan\u0131m kimli\u011finden ve rastgele bir de\u011ferden tek y\xf6nl\xfc olarak t\xfcretilir; donan\u0131m kimli\u011finin kendisi g\xf6nderilmez. Bu bilgiler yaln\u0131zca size \xf6zel etkinle\u015ftirme kodunu \xfcretmek ve gerekirse destek vermek amac\u0131yla kullan\u0131l\u0131r, \xfc\xe7\xfcnc\xfc ki\u015filerle payla\u015f\u0131lmaz ve bu ama\xe7 i\xe7in gerekli s\xfcreden uzun saklanmaz. Bilgi alma, d\xfczeltme ve silme talepleriniz i\xe7in ayn\u0131 WhatsApp hatt\u0131ndan uygulama sahibine ba\u015fvurabilirsiniz. Cihazdaki verilerinizi Ayarlar > "T\xfcm verilerimi sil" ile silebilirsiniz.\n\nEkran g\xf6r\xfcnt\xfcs\xfc: i\xe7erik korumal\u0131 oldu\u011fu i\xe7in Android ve Windows s\xfcr\xfcmlerinde ekran g\xf6r\xfcnt\xfcs\xfc ve ekran kayd\u0131 engellenir.\n\n3B simgeler: Microsoft Fluent Emoji (MIT lisans\u0131). Yaz\u0131 tipi: Nunito (SIL Open Font License 1.1). Sesli okuma cihaz\u0131n kendi sesini kullan\u0131r.',b,b,b,b,b,b,b,b),B.ax,A.aBo(B.Yd,B.ao8,new A.aFo(a8),b)],o)
 a3=$.b6i
 if(a3!=null){a4=B.d.ao(a3.b/1e6,1)
 d=A.ch(a4,".",",")
@@ -118953,7 +118953,7 @@ A.aF7.prototype={
 $1(a){return B.wr},
 $S:253}
 A.aFo.prototype={
-$0(){return A.bvq("SGS S\u0131nav\u0131","1.0.3+4",this.a)},
+$0(){return A.bvq("SGS S\u0131nav\u0131","1.0.4+5",this.a)},
 $S:0}
 A.acR.prototype={
 aq(){this.aJ()
@@ -120039,7 +120039,7 @@ p=r.d
 s=p?q:new A.aDp(r)
 s=A.fo(p?B.rw:B.wc,q,B.rL,s,q)
 p=A.b([B.XW,B.ao,B.aoK,B.ax,n,B.fH,s,B.ax,A.dU(A.J(r.e?"Ayr\u0131nt\u0131y\u0131 gizle":"Teknik ayr\u0131nt\u0131",q,q,q,q,q,q,q,q),q,q,q,new A.aDq(r),q,q)],t.p)
-if(r.e)p.push(A.b8m("S\xfcr\xfcm 1.0.3+4\n"+A.k(r.a.c),B.anB,B.bh))
+if(r.e)p.push(A.b8m("S\xfcr\xfcm 1.0.4+5\n"+A.k(r.a.c),B.anB,B.bh))
 return A.b7h(q,q,!1,A.dL(q,A.hU(!0,A.e3(A.zu(A.bh(p,B.t,q,B.l,B.aM),q,B.ag,B.h9,q,B.av),q,q),!1,B.X,!0),q,q,q,q),B.qg,B.zG,B.yD,o,B.rM,"")}}
 A.aDp.prototype={
 $0(){var s=0,r=A.v(t.H),q=this,p
