@@ -37,7 +37,7 @@ const KABUK = [
   'canvaskit/canvaskit.js',
   'canvaskit/canvaskit.wasm',
   'canvaskit/chromium/canvaskit.js',
-  'canvaskit/chromium/canvaskit.wasm',
+  'canvaskit/chromium/canvaskit.wasm', 'tasinma.js'
 ];
 
 const kapsam = () => self.registration.scope;
